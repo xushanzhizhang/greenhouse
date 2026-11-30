@@ -1,0 +1,449 @@
+/* ============================================================
+   数字孪生 · 物联网场景展示平台 — 首页
+   设计基准 1920×1080，整屏等比缩放
+   ============================================================ */
+
+:root {
+  --bg: #03080f;
+  --cyan: #3ee7ff;
+  --green: #49f0a6;
+  --gold: #d8b98a;
+  --paper: #efe7da;
+  --text: #e6f4ff;
+  --dim: #7d9cb8;
+  --dim2: #557392;
+  --line: rgba(62, 231, 255, 0.16);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+/* ---------- 背景 ---------- */
+.home {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: center center;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 55% at 8% 6%, rgba(18, 78, 118, 0.55), transparent 62%),
+    radial-gradient(ellipse 55% 50% at 96% 88%, rgba(14, 76, 70, 0.42), transparent 62%),
+    radial-gradient(ellipse 80% 60% at 50% 120%, rgba(10, 40, 66, 0.5), transparent 70%),
+    linear-gradient(150deg, #040b14, #03070d 55%, #050d16);
+}
+
+.bg-grid {
+  position: absolute;
+  inset: -2px;
+  background-image:
+    linear-gradient(rgba(62, 231, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(62, 231, 255, 0.055) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 75% 70% at 40% 45%, #000 30%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 70% at 40% 45%, #000 30%, transparent 78%);
+  pointer-events: none;
+}
+
+.bg-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  pointer-events: none;
+  opacity: 0.45;
+}
+.orb-a {
+  width: 520px; height: 520px;
+  left: -160px; top: -120px;
+  background: radial-gradient(circle, rgba(62, 231, 255, 0.35), transparent 68%);
+  animation: drift 18s ease-in-out infinite;
+}
+.orb-b {
+  width: 620px; height: 620px;
+  right: -220px; bottom: -180px;
+  background: radial-gradient(circle, rgba(73, 240, 166, 0.26), transparent 68%);
+  animation: drift 22s ease-in-out infinite reverse;
+}
+@keyframes drift {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(40px, 26px, 0); }
+}
+
+.bg-scan {
+  position: absolute;
+  left: 0; right: 0; top: -30%;
+  height: 30%;
+  background: linear-gradient(180deg, transparent, rgba(62, 231, 255, 0.05) 60%, transparent);
+  animation: scan 11s linear infinite;
+  pointer-events: none;
+}
+@keyframes scan {
+  0% { top: -30%; opacity: 0; }
+  12% { opacity: 1; }
+  100% { top: 110%; opacity: 0; }
+}
+
+/* ---------- 顶栏 ---------- */
+.home-hd {
+  flex: 0 0 118px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 64px;
+  position: relative;
+  z-index: 2;
+}
+
+.school-logo {
+  width: 452px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 0 14px rgba(62, 231, 255, 0.22));
+}
+
+.hd-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.hd-dept {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  letter-spacing: 3px;
+  color: #9dc3dc;
+}
+.hd-dept i { width: 26px; height: 1px; background: linear-gradient(90deg, transparent, rgba(62, 231, 255, 0.55), transparent); }
+.hd-clock {
+  font-family: Bahnschrift, "Segoe UI", sans-serif;
+  font-size: 12.5px;
+  letter-spacing: 2px;
+  color: #54748f;
+}
+
+/* ---------- 主体 ---------- */
+.home-body {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: 660px minmax(0, 1fr);
+  gap: 56px;
+  padding: 12px 64px 0;
+  position: relative;
+  z-index: 2;
+  min-height: 0;
+}
+
+/* 左侧 */
+.hero { display: flex; flex-direction: column; padding-top: 16px; }
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  letter-spacing: 2.6px;
+  color: #6ea6c8;
+  font-family: Bahnschrift, "Segoe UI", sans-serif;
+}
+.eyebrow .dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 10px rgba(73, 240, 166, 0.85);
+}
+
+.hero-title { margin-top: 20px; display: flex; flex-direction: column; gap: 6px; }
+.hero-title .t1 {
+  font-size: 92px;
+  font-weight: 800;
+  letter-spacing: 8px;
+  line-height: 1.04;
+  background: linear-gradient(180deg, #ffffff 6%, #a9ecff 48%, #34c8f2 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 4px 24px rgba(62, 231, 255, 0.28));
+}
+.hero-title .t2 {
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: 5px;
+  color: #cfeeff;
+  line-height: 1.2;
+}
+
+.hero-desc {
+  margin-top: 22px;
+  max-width: 540px;
+  font-size: 14.5px;
+  line-height: 2;
+  color: #8fb2cc;
+  letter-spacing: 0.6px;
+}
+
+.hero-facts {
+  margin-top: 26px;
+  display: flex;
+  gap: 0;
+}
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 26px;
+  border-left: 1px solid rgba(62, 231, 255, 0.14);
+}
+.fact:first-child { padding-left: 0; border-left: none; }
+.fact b {
+  font-family: Bahnschrift, sans-serif;
+  font-size: 30px;
+  font-weight: 600;
+  color: #d8f4ff;
+  line-height: 1;
+  letter-spacing: 1px;
+}
+.fact span { font-size: 11.5px; color: #5f83a2; letter-spacing: 1.4px; }
+
+/* 技术栈 */
+.hero-stack {
+  margin-top: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.hero-stack span {
+  padding: 5px 11px;
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  color: #7fa8c6;
+  border: 1px solid rgba(62, 231, 255, 0.14);
+  border-radius: 2px;
+  background: rgba(9, 26, 42, 0.6);
+}
+
+/* 校训 */
+.motto {
+  margin-top: auto;
+  padding-bottom: 8px;
+}
+.motto-label {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.motto-label span {
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: var(--gold);
+}
+.motto-label i {
+  font-style: normal;
+  font-family: Bahnschrift, sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: rgba(216, 185, 138, 0.45);
+}
+.motto-img {
+  width: 430px;
+  display: block;
+  filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.55));
+}
+
+/* ---------- 右侧场景 ---------- */
+.scenes { display: flex; flex-direction: column; min-height: 0; }
+
+.scenes-hd { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.sh-bar { width: 3px; height: 16px; background: linear-gradient(180deg, var(--cyan), rgba(62, 231, 255, 0)); }
+.scenes-hd h2 { font-size: 18px; font-weight: 600; letter-spacing: 2px; color: #eaf7ff; }
+.sh-en { font-family: Bahnschrift, sans-serif; font-size: 10.5px; letter-spacing: 2.4px; color: #4f7290; }
+.sh-tip { margin-left: auto; font-size: 11px; color: #4f7290; letter-spacing: 1px; }
+
+.scene-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr;
+  gap: 20px;
+  flex: 1;
+  min-height: 0;
+}
+
+.scene-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  overflow: hidden;
+  border: 1px solid rgba(62, 231, 255, 0.14);
+  border-radius: 3px;
+  background: linear-gradient(160deg, rgba(12, 32, 52, 0.86), rgba(5, 14, 24, 0.9));
+  transition: transform .28s cubic-bezier(.2, .7, .3, 1), border-color .28s, box-shadow .28s;
+  cursor: pointer;
+  --ac: #3ee7ff;
+}
+.scene-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 3px;
+  background: radial-gradient(ellipse 70% 60% at 50% 0%, color-mix(in srgb, var(--ac) 22%, transparent), transparent 70%);
+  opacity: 0;
+  transition: opacity .3s;
+  pointer-events: none;
+  z-index: 3;
+}
+.scene-card:hover {
+  transform: translateY(-8px);
+  border-color: color-mix(in srgb, var(--ac) 65%, transparent);
+  box-shadow:
+    0 26px 50px rgba(0, 0, 0, 0.55),
+    0 0 32px color-mix(in srgb, var(--ac) 26%, transparent);
+}
+.scene-card:hover::before { opacity: 1; }
+
+.sc-visual {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 70% 80% at 50% 30%, color-mix(in srgb, var(--ac) 14%, transparent), transparent 72%),
+    linear-gradient(180deg, #071421, #040a12);
+}
+.sc-visual img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: transform .5s cubic-bezier(.2, .7, .3, 1), opacity .5s;
+}
+.sc-visual img.loaded { opacity: 1; }
+.scene-card:hover .sc-visual img { transform: scale(1.055); }
+
+.sc-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: color-mix(in srgb, var(--ac) 60%, #ffffff 10%);
+  opacity: 0.5;
+}
+.sc-fallback svg { width: 74px; height: 74px; opacity: .55; }
+
+.sc-index {
+  position: absolute;
+  left: 16px; top: 12px;
+  font-family: Bahnschrift, sans-serif;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: color-mix(in srgb, var(--ac) 80%, #ffffff);
+  padding: 2px 7px;
+  border: 1px solid color-mix(in srgb, var(--ac) 40%, transparent);
+  border-radius: 2px;
+  background: rgba(4, 14, 24, 0.62);
+  z-index: 2;
+}
+.sc-badge {
+  position: absolute;
+  right: 14px; top: 14px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: rgba(180, 214, 236, 0.72);
+  padding: 2px 8px;
+  background: rgba(6, 20, 34, 0.6);
+  border-radius: 20px;
+  border: 1px solid rgba(62, 231, 255, 0.14);
+  z-index: 2;
+}
+
+.sc-meta {
+  flex: 0 0 auto;
+  padding: 14px 18px 16px;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  border-top: 1px solid rgba(62, 231, 255, 0.10);
+  background: linear-gradient(180deg, rgba(6, 18, 30, 0.7), rgba(4, 11, 20, 0.95));
+}
+.sc-text { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.sc-name {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #f0faff;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.sc-en {
+  font-family: Bahnschrift, sans-serif;
+  font-size: 9.5px;
+  letter-spacing: 1.6px;
+  color: color-mix(in srgb, var(--ac) 70%, #7d9cb8);
+}
+.sc-tag {
+  font-size: 11.5px;
+  letter-spacing: 1px;
+  color: #7594ad;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sc-arrow {
+  margin-left: auto;
+  width: 30px; height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(62, 231, 255, 0.18);
+  color: #7fb6d6;
+  transition: .3s;
+  flex: 0 0 auto;
+}
+.sc-arrow svg { width: 13px; height: 13px; }
+.scene-card:hover .sc-arrow {
+  border-color: color-mix(in srgb, var(--ac) 70%, transparent);
+  color: #fff;
+  background: color-mix(in srgb, var(--ac) 26%, transparent);
+  transform: translateX(3px);
+}
+
+.scene-foot {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #456480;
+}
+.sf-line { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(62, 231, 255, 0.16), transparent); }
+
+/* ---------- 页脚 ---------- */
+.home-ft {
+  flex: 0 0 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 66px;
+  font-size: 11.5px;
+  letter-spacing: 1.4px;
+  color: #456480;
+  position: relative;
+  z-index: 2;
+}
+.ft-right { display: flex; align-items: center; gap: 7px; }
+.ft-dot { width: 5px; height: 5px; border-radius: 50%; background: #3f6b56; box-shadow: 0 0 8px rgba(73, 240, 166, 0.5); }

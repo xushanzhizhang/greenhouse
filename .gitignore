@@ -1,11 +1,27 @@
-# 本项目为完整交付仓库，原始 FBX、贴图与压缩包一并入库（单文件均 < 100 MB）
-# 仅忽略临时与系统文件
-
+# 临时与系统文件
 .tmp_*/
 *.log
 *.tmp
 .DS_Store
 Thumbs.db
 
-# 本地截图/录制临时输出
+# 本地截图 / 录制临时输出
 shots/
+
+# ---------------------------------------------------------------
+# 大体积原始素材不入库
+# GitHub 单文件硬上限 100 MB：农场扫描件 scene.bin 有 583 MB、
+# 贴图合计 490 MB、原始压缩包 862 MB，均无法上传。
+# 因此仓库只保留各场景优化后的 GLB（页面运行实际依赖的文件），
+# 原始素材请留在本地，用 tools/build_scene_glb.py 可重新生成。
+# ---------------------------------------------------------------
+model/model1/source/
+model/model1/textures/
+model/model1/*.zip
+model/model2/*.zip
+model/model2/*.bin
+model/model2/textures/
+model/model3/source/
+model/model3/textures/
+model/model3/*.zip
+model/model4/model.glb

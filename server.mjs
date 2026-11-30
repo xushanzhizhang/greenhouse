@@ -45,7 +45,7 @@ http.createServer((req, res) => {
     }
     const ext = path.extname(abs).toLowerCase();
     const type = MIME[ext] || 'application/octet-stream';
-    const cache = ext === '.glb' ? 'public, max-age=86400' : 'no-cache';
+    const cache = ext === '.glb' ? 'public, max-age=86400' : 'no-store';
     res.writeHead(200, {
       'Content-Type': type,
       'Content-Length': st.size,
@@ -55,5 +55,5 @@ http.createServer((req, res) => {
     fs.createReadStream(abs).pipe(res);
   });
 }).listen(PORT, () => {
-  console.log(`\n  智慧大棚数字孪生大屏\n  http://localhost:${PORT}/web/index.html\n`);
+  console.log(`\n  数字孪生应用技术 · 场景展示平台\n  http://localhost:${PORT}/web/index.html\n`);
 });

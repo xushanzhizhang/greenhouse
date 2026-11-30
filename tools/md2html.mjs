@@ -1,12 +1,15 @@
 /**
- * 需求分析文档生成器：Markdown -> 带目录的 HTML
- * 用法：node tools/md2html.mjs
+ * 文档生成器：Markdown -> 带目录的 HTML
+ * 用法：node tools/md2html.mjs [src] [out] [title] [foot]
+ * 默认：docs/需求分析.md -> docs/需求分析.html
  */
 import fs from 'node:fs';
 import { marked } from 'marked';
 
-const SRC = 'D:/greenhouse/docs/需求分析.md';
-const OUT = 'D:/greenhouse/docs/需求分析.html';
+const SRC = process.argv[2] || 'D:/greenhouse/docs/需求分析.md';
+const OUT = process.argv[3] || 'D:/greenhouse/docs/需求分析.html';
+const TITLE = process.argv[4] || '智慧大棚数字孪生大屏 · 需求分析与设计说明';
+const FOOT = process.argv[5] || '智慧大棚数字孪生平台 · 需求分析与设计说明';
 
 const md = fs.readFileSync(SRC, 'utf8');
 let body = marked.parse(md, { mangle: false, headerIds: false });
@@ -30,7 +33,7 @@ const doc = `<!DOCTYPE html>
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>智慧大棚数字孪生大屏 · 需求分析与设计说明</title>
+<title>${TITLE}</title>
 <style>
   :root {
     --ink: #1b2733; --dim: #5b6d7e; --line: #e2e8ef;
@@ -102,7 +105,7 @@ const doc = `<!DOCTYPE html>
     </div>
     ${body}
     <div class="foot">
-      <span>智慧大棚数字孪生平台 · 需求分析与设计说明</span>
+      <span>${FOOT}</span>
       <span>生成于 ${new Date().toLocaleString('zh-CN')}</span>
     </div>
   </main>

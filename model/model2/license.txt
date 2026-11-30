@@ -1,0 +1,11 @@
+Model Information:
+* title:	Photogrammetry | 3D scan Rural landscape
+* source:	https://sketchfab.com/3d-models/photogrammetry-3d-scan-rural-landscape-83990dbfa44c443680906e851204adfa
+* author:	Laslo.S (https://sketchfab.com/Laslo.S)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Photogrammetry | 3D scan Rural landscape" (https://sketchfab.com/3d-models/photogrammetry-3d-scan-rural-landscape-83990dbfa44c443680906e851204adfa) by Laslo.S (https://sketchfab.com/Laslo.S) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

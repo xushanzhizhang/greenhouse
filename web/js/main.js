@@ -5,7 +5,7 @@ import { GreenhouseModel } from './data.js';
 import { TwinScene } from './scene.js';
 import { Dashboard } from './ui.js';
 
-const MODEL_URL = '../model/greenhouse_optimized.glb';
+const MODEL_URL = '../model/model1/greenhouse_optimized.glb';
 const TICK_MS = 1000;
 
 async function boot() {

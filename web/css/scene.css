@@ -1,0 +1,38 @@
+/* ============================================================
+   场景页补充样式：返回首页按钮、资源条配色、长名称标签
+   主体视觉沿用 screen.css
+   ============================================================ */
+
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 26px;
+  padding: 0 9px 0 6px;
+  margin-right: 4px;
+  border: 1px solid rgba(62, 231, 255, 0.18);
+  border-radius: 2px;
+  background: rgba(10, 34, 54, 0.7);
+  color: #8fb2cc;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-decoration: none;
+  transition: .2s;
+}
+.back-btn svg { width: 13px; height: 13px; }
+.back-btn:hover { color: #dff4ff; border-color: rgba(62, 231, 255, .6); background: rgba(30, 100, 145, .35); }
+
+/* 资源条：不再依赖固定 key，按顺序取色 */
+.res-row[data-i="0"] .res-bar i { background: linear-gradient(90deg, rgba(62, 231, 255, .3), var(--cyan)); }
+.res-row[data-i="1"] .res-bar i { background: linear-gradient(90deg, rgba(255, 190, 77, .3), var(--amber)); }
+.res-row[data-i="2"] .res-bar i { background: linear-gradient(90deg, rgba(169, 139, 255, .3), var(--violet)); }
+
+/* 低位指标条：配图为冷色，避免长名称换行 */
+.m-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* 分区名较长时放宽标签 */
+.hotspot { min-width: 92px; }
+.hs-id { letter-spacing: .3px; }
+
+/* 主对象卡的数值单元，单位可能为空 */
+.crop-grid i:empty { display: none; }
